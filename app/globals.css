@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+:root,
+[data-theme="night"] {
+  color-scheme: dark;
+  --ground: #232136;
+  --raised: #2d2a45;
+  --line: #484464;
+  --ink: #ecebf8;
+  --soft: #b0acd0;
+  --gold: #f6c177;
+  --link: #f6c177;
+  --rose: #eb6f92;
+  --foam: #9ccfd8;
+  --leaf: #7cc99a;
+  --iris: #c4a7e7;
+}
+[data-theme="day"] {
+  color-scheme: light;
+  --ground: #f1f3fb;
+  --raised: #ffffff;
+  --line: #c3c6de;
+  --ink: #232136;
+  --soft: #57537a;
+  --gold: #f6c177;
+  --link: #8a3f62;
+  --rose: #c93f68;
+  --foam: #23758d;
+  --leaf: #2c7d4f;
+  --iris: #6d4fae;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-gold: var(--gold);
+  --color-link: var(--link);
+  --color-rose: var(--rose);
+  --color-foam: var(--foam);
+  --color-leaf: var(--leaf);
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-pixel: var(--font-geist-pixel-square), monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--gold);
+    color: #232136;
+  }
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .column {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 45rem;
+    padding-inline: 1.5rem;
+  }
+  .pixelated {
+    image-rendering: pixelated;
+  }
+  /* A frame with one pixel missing from each corner. */
+  .frame {
+    margin: 3px;
+    box-shadow: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line);
+  }
+  .btn {
+    --edge: #a8702f;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 3px;
+    padding: 0.6rem 1rem;
+    background: var(--gold);
+    color: #232136;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 0 -3px 0 0 var(--gold), 0 3px 0 0 var(--gold), -3px 0 0 0 var(--gold), 3px 0 0 0 var(--gold), 0 6px 0 0 var(--edge);
+    transition: transform 80ms, box-shadow 80ms;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 -3px 0 0 var(--gold), 0 3px 0 0 var(--gold), -3px 0 0 0 var(--gold), 3px 0 0 0 var(--gold), 0 7px 0 0 var(--edge);
+  }
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 -3px 0 0 var(--gold), 0 3px 0 0 var(--gold), -3px 0 0 0 var(--gold), 3px 0 0 0 var(--gold), 0 3px 0 0 var(--edge);
+  }
+  .btn-quiet {
+    background: var(--raised);
+    color: var(--ink);
+    box-shadow: 0 -3px 0 0 var(--raised), 0 3px 0 0 var(--raised), -3px 0 0 0 var(--raised), 3px 0 0 0 var(--raised), 0 6px 0 0 var(--line);
+  }
+  .btn-quiet:hover {
+    box-shadow: 0 -3px 0 0 var(--raised), 0 3px 0 0 var(--raised), -3px 0 0 0 var(--raised), 3px 0 0 0 var(--raised), 0 7px 0 0 var(--line);
+  }
+  .btn-quiet:active {
+    box-shadow: 0 -3px 0 0 var(--raised), 0 3px 0 0 var(--raised), -3px 0 0 0 var(--raised), 3px 0 0 0 var(--raised), 0 3px 0 0 var(--line);
+  }
+  .btn-small {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.9375rem;
+  }
+  .link {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .go svg {
+    transition: transform 180ms steps(3);
+  }
+  .go:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* "Kai po che!", over a kite that has just been cut. */
+.shout {
+  position: absolute;
+  font-family: var(--font-pixel);
+  font-size: 1.125rem;
+  white-space: nowrap;
+  color: #232136;
+  background: var(--gold);
+  padding: 0.1rem 0.5rem;
+  translate: -50% -50%;
+  animation: shout 900ms steps(9) forwards;
+}
+@keyframes shout {
+  0% { transform: translateY(6px) scale(0.6); }
+  20% { transform: translateY(-14px) scale(1); }
+  75% { transform: translateY(-26px); opacity: 1; }
+  100% { transform: translateY(-34px); opacity: 0; }
+}
+
+/* A visitor followed a skill to this project. */
+.found {
+  animation: found 900ms steps(6) 2;
+}
+@keyframes found {
+  50% { background: color-mix(in srgb, var(--gold) 26%, transparent); }
+}
+
+.hop {
+  animation: hop 480ms steps(8);
+}
+@keyframes hop {
+  40% { transform: translateY(-20px); }
+}
+
+.blink {
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+@keyframes blink {
+  to { opacity: 0; }
+}
+
+/* Day and night change over like a blind being pulled, row by row. */
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: blind 520ms steps(14);
+}
+@keyframes blind {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+@media print {
+  #kites, #arcade, nav {
+    display: none !important;
+  }
+}

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://rudrap.me/sitemap.xml

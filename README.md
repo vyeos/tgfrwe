@@ -1,43 +1,22 @@
-# Astro Starter Kit: Minimal
+# tgfrwe
+
+The portfolio of Rudra Patel (vyeos): one page, a pixel Ahmedabad, and a few games.
+Built with Next.js, React and Tailwind CSS, and served as static files.
 
 ```sh
-pnpm create astro@latest -- --template minimal
+bun install
+bun dev        # http://localhost:3000
+bun run build
+bun run lint
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Where | What |
+| --- | --- |
+| `data/site.ts` | All the words: projects, skills, education, links |
+| `lib/scene.ts` | The riverfront and the kite game, drawn on a small canvas |
+| `lib/sprites.ts` | Icons and characters, drawn as text |
+| `components/games/` | Snake, Pairs and Typing |
+| `public/shots/` | Project screenshots, 1344 by 840 WebP |
+| `public/resume.pdf` | The résumé |
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Best scores, the theme and the sound setting stay in the visitor's browser.

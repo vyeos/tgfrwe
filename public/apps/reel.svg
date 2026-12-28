@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- The Reel mark for 16-32 px: full-bleed tile, a larger disc and holes, no film. -->
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="256"><stop offset="0" stop-color="#583b29"/><stop offset="0.55" stop-color="#121217"/><stop offset="1" stop-color="#291b14"/></linearGradient>
+<linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="256"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdde4"/></linearGradient>
+<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="232"><stop offset="0" stop-color="#ffb27a"/><stop offset="0.5" stop-color="#ea8740"/><stop offset="1" stop-color="#b45c1f"/></linearGradient></defs>
+<rect width="256" height="256" rx="58" fill="url(#t)"/>
+<path fill="url(#f)" fill-rule="evenodd" d="M24.0 128.0a104 104 0 1 0 208 0a104 104 0 1 0 -208 0ZM103.0 63.0a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM164.8 107.9a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM141.2 180.6a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM64.8 180.6a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM41.2 107.9a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z"/><circle cx="128" cy="128" r="23" fill="url(#w)"/>
+</svg>
