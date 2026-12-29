@@ -110,7 +110,7 @@ function Squirrel() {
       const room = document.documentElement.scrollHeight - window.innerHeight;
       const at = room > 0 ? Math.min(1, Math.max(0, window.scrollY / room)) : 0;
       const me = el.current!;
-      me.style.right = `calc(${at * 100}% - ${at * me.offsetWidth}px)`;
+      me.style.left = `calc(${at * 100}% - ${at * me.offsetWidth}px)`;
       if (Math.abs(window.scrollY - last) > 2) me.dataset.back = String(window.scrollY < last);
       last = window.scrollY;
       setStep(Math.floor(window.scrollY / 45) % 2 === 1);
@@ -136,7 +136,7 @@ function Squirrel() {
         ref={el}
         type="button"
         aria-label="Say hello to the squirrel"
-        className="group absolute right-0 -bottom-[3px] [&_svg]:-scale-x-100 data-[back=true]:[&_svg]:scale-x-100"
+        className="group absolute left-0 -bottom-[3px] data-[back=true]:[&_svg]:-scale-x-100"
         onClick={() => {
           setSays(SAYINGS[hops % SAYINGS.length]);
           setHops(hops + 1);
