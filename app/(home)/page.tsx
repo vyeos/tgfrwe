@@ -7,8 +7,10 @@ import { PixelIcon } from "@/components/PixelIcon";
 import { Portrait } from "@/components/Portrait";
 import { Riverfront } from "@/components/Riverfront";
 import { Skills } from "@/components/Skills";
+import { Tv } from "@/components/Tv";
 import { Work } from "@/components/Work";
-import { education, links, me, videos } from "@/data/site";
+import { education, links, me } from "@/data/site";
+import { latest } from "@/lib/videos";
 
 const person = {
   "@context": "https://schema.org",
@@ -33,7 +35,8 @@ function Section({ id, title, className = "", children }: { id?: string; title: 
   );
 }
 
-export default function Page() {
+export default async function Page() {
+  const channels = await latest();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
@@ -75,17 +78,7 @@ export default function Page() {
         <div className="grid gap-x-14 gap-y-14 lg:grid-cols-2">
           <div className="space-y-10">
             <Section title="What I work with"><Skills /></Section>
-            <Section title="Education">
-              <ul className="space-y-2.5">
-                {education.map((e) => (
-                  <li key={e.place} className="flex flex-wrap justify-between gap-x-6">
-                    <span className="font-semibold">{e.place}</span>
-                    <span className="text-soft">{e.when}</span>
-                    <span className="w-full text-[0.9375rem] text-soft">{e.what}</span>
-                  </li>
-                ))}
-              </ul>
-            </Section>
+            <Section title="On YouTube"><Tv channels={channels} /></Section>
           </div>
           <div className="space-y-10">
             <Section id="arcade" title="Arcade">
@@ -95,11 +88,14 @@ export default function Page() {
                 <Uttarayan />
               </p>
             </Section>
-            <Section title="On YouTube">
-              <p>Short videos about Linux, Windows and web development.</p>
-              <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1.5">
-                {videos.map((v) => (
-                  <li key={v.id}><a className="link" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">{v.title}</a></li>
+            <Section title="Education">
+              <ul className="space-y-2.5">
+                {education.map((e) => (
+                  <li key={e.place} className="flex flex-wrap justify-between gap-x-6">
+                    <span className="font-semibold">{e.place}</span>
+                    <span className="text-soft">{e.when}</span>
+                    <span className="w-full text-[0.9375rem] text-soft">{e.what}</span>
+                  </li>
                 ))}
               </ul>
             </Section>

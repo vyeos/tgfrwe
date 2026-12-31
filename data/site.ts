@@ -233,10 +233,19 @@ export const education = [
   { place: "ASIA English School", what: "Grade 10 (CBSE), 94%", when: "2022" },
 ];
 
-export const videos = [
-  { title: "The File Explorer Microsoft Should Have Made", id: "ih3Ub09WSfI" },
-  { title: "Replace Windows with this ...", id: "z-hNwKuFlVo" },
-  { title: "Hyprland's Quickshell is Nuts", id: "ClciWWCFHls" },
+export interface Video {
+  id: string;
+  title: string;
+  date: string;
+}
+
+/** The page reads the channel itself (lib/videos.ts). These stand in if YouTube does not answer during a build. */
+export const videos: Video[] = [
+  { id: "D9A3FApun88", title: "The Windows Taskbar Is 31 Years Old. So I Built a New One.", date: "2026-12-29" },
+  { id: "ih3Ub09WSfI", title: "This Free App Is Up to 11x Faster Than File Explorer", date: "2026-12-20" },
+  { id: "z-hNwKuFlVo", title: "Replace Windows with this ...", date: "2026-11-09" },
+  { id: "oR5ePesKb6s", title: "The Most Important Part of a Rice Is…", date: "2026-08-23" },
+  { id: "ClciWWCFHls", title: "Hyprland's Quickshell is Nuts", date: "2026-08-17" },
 ];
 
 /** What the rooftops shout when you cut a kite. The first one opens every game. */
