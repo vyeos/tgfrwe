@@ -27,10 +27,14 @@ export interface Link {
 export interface Project {
   id: string;
   name: string;
+  /** Two or three words, for the list. */
+  kind: string;
   what: string;
   points?: string[];
   stack: string[];
   shot?: string;
+  /** Shown large where there is no screenshot. */
+  figures?: [string, string][];
   links: Link[];
 }
 
@@ -38,6 +42,7 @@ export const clientWork: Project[] = [
   {
     id: "tms",
     name: "Transport TMS",
+    kind: "Transport software",
     what: "Software that Indian transport companies run on: consignment notes, dispatch, billing and driver payroll. I was lead contributor on a team of two.",
     points: [
       "Each company's data is kept apart with PostgreSQL row-level security and role-based access.",
@@ -51,6 +56,7 @@ export const clientWork: Project[] = [
   {
     id: "vnp",
     name: "Vision and Path",
+    kind: "Career services site",
     what: "The website of a career services company in the U.S., built with one other developer. It takes bookings through Calendly and answers visitors with an AI assistant.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Groq SDK"],
     shot: "vnp",
@@ -61,6 +67,7 @@ export const clientWork: Project[] = [
 export const hull: Project = {
   id: "hull",
   name: "Hull",
+  kind: "Windows 11 shell",
   what: "A new shell for Windows 11. It replaces the taskbar and Start with a dock, a top bar, search, a control centre, notifications and Task View.",
   points: [
     "One native program, with no web view inside.",
@@ -75,18 +82,35 @@ export const hull: Project = {
   ],
 };
 
-export const desktopApps = [
-  { id: "leaf", name: "Leaf", what: "A PDF reader with tabs, search and two-page spreads.", url: "/projects/leaf" },
-  { id: "still", name: "Still", what: "An image viewer that never touches a file until you save.", url: "/projects/still" },
-  { id: "reel", name: "Reel", what: "A video player that can also cut clips and save frames.", url: "/projects/reel" },
+const everywhere = "Runs on Windows, macOS and Linux. GitHub Actions builds each release, and the app updates itself.";
+const app = (id: string, name: string, kind: string, what: string, points: string[], stack: string[]): Project => ({
+  id,
+  name,
+  kind,
+  what,
+  points: [...points, everywhere],
+  stack,
+  shot: id,
+  links: [
+    { label: `See ${name}`, url: `/projects/${id}` },
+    { label: "Source", url: `https://github.com/vyeos/${id}` },
+  ],
+});
+
+export const desktopApps: Project[] = [
+  app("leaf", "Leaf", "PDF reader", "A PDF reader with tabs, search, an outline and two-page spreads, on white, sepia or dark paper.", ["Holds a 500-page file in 56 MB of memory, where Acrobat takes 799."], ["Rust", "GPUI", "PDFium"]),
+  app("still", "Still", "Image viewer", "An image viewer that crops, turns and zooms, and never touches a file until you save.", ["Holds a 50-megapixel photo in 58 MB of memory."], ["Rust", "GPUI"]),
+  app("reel", "Reel", "Video player", "A video player that can also cut clips and save single frames.", ["Plays 4K in about a quarter of the memory VLC needs."], ["Rust", "GPUI"]),
 ];
 
 export const smaller: Project[] = [
   {
     id: "zendra",
     name: "Zendra PDF",
+    kind: "Prompt to PDF",
     what: "Turns a prompt into a styled PDF, and can draw on your own files. I co-built it.",
     stack: ["Next.js", "FastAPI", "LangChain", "Pinecone", "PostgreSQL"],
+    shot: "zendra",
     links: [
       { label: "Visit site", url: "https://zendrapdf.vercel.app" },
       { label: "Source", url: "https://github.com/vyeos/zendrapdf" },
@@ -95,13 +119,16 @@ export const smaller: Project[] = [
   {
     id: "nids",
     name: "Network intrusion detection",
-    what: "Four models compared on UNSW-NB15 network traffic. The best reached 0.89 F1 and 0.987 ROC-AUC on 82,000 held-out rows.",
+    kind: "ML",
+    what: "Four models compared at telling attacks from ordinary traffic, on the UNSW-NB15 data.",
+    figures: [["0.89", "F1"], ["0.987", "ROC-AUC"], ["82,000", "held-out rows"]],
     stack: ["Python", "scikit-learn", "Streamlit"],
     links: [{ label: "Source", url: "https://github.com/vyeos/machine-learning-project" }],
   },
   {
     id: "vine",
     name: "Vine CMS",
+    kind: "Headless CMS",
     what: "A headless CMS for many teams, with rich-text editing and a public content API. I'm a contributor.",
     stack: ["Next.js", "TypeScript", "Convex"],
     links: [{ label: "Source", url: "https://github.com/vyeos/vine" }],
@@ -109,8 +136,10 @@ export const smaller: Project[] = [
   {
     id: "aspdc",
     name: "ASPDC",
+    kind: "University club site",
     what: "The website of my university's programming club. I'm a contributor.",
     stack: ["Next.js", "TypeScript", "Drizzle"],
+    shot: "aspdc",
     links: [{ label: "Visit site", url: "https://aspdc.vercel.app" }],
   },
 ];
@@ -121,12 +150,19 @@ export const alsoMade: Link[] = [
   { label: "Vshl, a shell in C", url: "https://github.com/vyeos/vshl" },
 ];
 
+/** Everything, in the order the list on the home page has it. */
+export const work = [
+  { group: "Client work", items: clientWork },
+  { group: "Desktop apps", items: [hull, ...desktopApps] },
+  { group: "Also built", items: smaller },
+];
+
 /** Each skill, and where on this page it was used. `at` is the id of a project above. */
 const P = {
   tms: { label: "Transport TMS", at: "tms" },
   vnp: { label: "Vision and Path", at: "vnp" },
   hull: { label: "Hull", at: "hull" },
-  apps: { label: "Leaf, Still and Reel", at: "apps" },
+  apps: { label: "Leaf, Still and Reel", at: "leaf" },
   zendra: { label: "Zendra PDF", at: "zendra" },
   vine: { label: "Vine CMS", at: "vine" },
   aspdc: { label: "ASPDC", at: "aspdc" },

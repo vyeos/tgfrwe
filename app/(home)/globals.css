@@ -59,8 +59,8 @@
     background: var(--ground);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3 {
@@ -86,11 +86,15 @@
   .column {
     margin-inline: auto;
     width: 100%;
-    max-width: 45rem;
-    padding-inline: 1.5rem;
+    max-width: 78rem;
+    padding-inline: clamp(1.25rem, 3vw, 2.5rem);
   }
   .pixelated {
     image-rendering: pixelated;
+  }
+  /* A chequered ground, in the fat pixels of everything else. */
+  .checks {
+    background: repeating-conic-gradient(color-mix(in srgb, var(--line) 45%, transparent) 0 25%, transparent 0 50%) 0 0 / 24px 24px var(--raised);
   }
   /* A frame with one pixel missing from each corner. */
   .frame {

@@ -6,9 +6,9 @@ import { Dock } from "@/components/Dock";
 import { LogoDust } from "@/components/LogoDust";
 import { PixelIcon } from "@/components/PixelIcon";
 import { Portrait } from "@/components/Portrait";
-import { ClientWork, OwnProjects } from "@/components/Projects";
 import { Riverfront } from "@/components/Riverfront";
 import { Skills } from "@/components/Skills";
+import { Work } from "@/components/Work";
 import { education, links, me, videos } from "@/data/site";
 
 const person = {
@@ -25,10 +25,10 @@ const person = {
   sameAs: links.map((l) => l.url),
 };
 
-function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
+function Section({ id, title, className = "", children }: { id?: string; title: string; className?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="column scroll-mt-4 pt-24">
-      <h2 className="mb-6 font-pixel text-[1.75rem] leading-tight sm:text-[2rem]">{title}</h2>
+    <section id={id} className={`scroll-mt-5 ${className}`}>
+      <h2 className="mb-4 font-pixel text-[1.625rem] leading-tight">{title}</h2>
       {children}
     </section>
   );
@@ -48,68 +48,73 @@ export default function Page() {
         <Riverfront />
       </header>
 
-      <main className="pb-40">
-        <section className="column pt-6">
-          <div className="flex items-center justify-between gap-6">
-            <h1 className="font-pixel text-[2.125rem] leading-none sm:text-[3.5rem]">{me.name}</h1>
-            <Portrait name={me.name} src={me.photo} />
+      <main className="column space-y-14 pb-28">
+        <section className="flex flex-wrap items-center gap-x-8 gap-y-5 pt-4 lg:flex-nowrap">
+          <div className="grid flex-1 grid-cols-[auto_1fr] gap-x-5 gap-y-3 sm:gap-x-8">
+            <div className="sm:row-span-2"><Portrait name={me.name} src={me.photo} /></div>
+            <h1 className="self-center font-pixel text-[2rem] leading-none sm:self-end sm:text-[3rem]">{me.name}</h1>
+            <p className="max-w-[36rem] max-sm:col-span-2 sm:text-[1.0625rem]">
+              I build web platforms for clients, and native desktop apps in Rust. Third-year computer science student at Adani University, Ahmedabad.
+            </p>
           </div>
-          <p className="mt-4 sm:text-lg">
-            I build web platforms for clients, and native desktop apps in Rust. I&apos;m a third-year computer science student at Adani University in Ahmedabad.
-          </p>
-          <p className="mt-3 sm:text-lg">Hiring, or have something to build? Write to me.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${me.email}`} className="btn"><PixelIcon name="mail" size={20} />Email me</a>
-            <a href={me.resume} target="_blank" className="btn btn-quiet"><PixelIcon name="doc" size={20} />Résumé</a>
+          <div className="shrink-0">
+            <p className="mb-3">Hiring, or have something to build?</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href={`mailto:${me.email}`} className="btn"><PixelIcon name="mail" size={20} />Email me</a>
+              <a href={me.resume} target="_blank" className="btn btn-quiet"><PixelIcon name="doc" size={20} />Résumé</a>
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              {links.map((l) => (
+                <li key={l.url}><a className="link" href={l.url} target="_blank" rel="me noreferrer">{l.name}</a></li>
+              ))}
+            </ul>
           </div>
-          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
-            {links.map((l) => (
-              <li key={l.url}><a className="link" href={l.url} target="_blank" rel="me noreferrer">{l.name}</a></li>
-            ))}
-          </ul>
         </section>
 
-        <Section id="work" title="Client work"><ClientWork /></Section>
-        <Section title="My own projects"><OwnProjects /></Section>
-        <Section title="What I work with"><Skills /></Section>
+        <Section id="work" title="Work"><Work /></Section>
 
-        <Section id="arcade" title="Arcade">
-          <p className="mb-6">
-            Take a break. The kites at the top are a game too: every 14 January, for Uttarayan, all of Ahmedabad climbs onto its roofs to fly them.
-            <Uttarayan />
-          </p>
-          <Arcade />
-        </Section>
-
-        <Section title="Education">
-          <ul className="space-y-4">
-            {education.map((e) => (
-              <li key={e.place} className="grid gap-x-6 sm:grid-cols-[1fr_auto]">
-                <span className="font-semibold">{e.place}</span>
-                <span className="text-soft sm:row-span-2">{e.when}</span>
-                <span className="text-soft">{e.what}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section title="On YouTube">
-          <p>I make short videos about Linux, Windows and web development.</p>
-          <ul className="mt-4 space-y-2">
-            {videos.map((v) => (
-              <li key={v.id}><a className="link" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">{v.title}</a></li>
-            ))}
-          </ul>
-        </Section>
+        <div className="grid gap-x-14 gap-y-14 lg:grid-cols-2">
+          <div className="space-y-10">
+            <Section title="What I work with"><Skills /></Section>
+            <Section title="Education">
+              <ul className="space-y-2.5">
+                {education.map((e) => (
+                  <li key={e.place} className="flex flex-wrap justify-between gap-x-6">
+                    <span className="font-semibold">{e.place}</span>
+                    <span className="text-soft">{e.when}</span>
+                    <span className="w-full text-[0.9375rem] text-soft">{e.what}</span>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          </div>
+          <div className="space-y-10">
+            <Section id="arcade" title="Arcade">
+              <Arcade />
+              <p className="mt-4 text-[0.9375rem] text-soft">
+                The kites at the top are a game too. On 14 January, for Uttarayan, all of Ahmedabad flies them from its roofs.
+                <Uttarayan />
+              </p>
+            </Section>
+            <Section title="On YouTube">
+              <p>Short videos about Linux, Windows and web development.</p>
+              <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1.5">
+                {videos.map((v) => (
+                  <li key={v.id}><a className="link" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">{v.title}</a></li>
+                ))}
+              </ul>
+            </Section>
+          </div>
+        </div>
 
         <Section id="contact" title="Say hello">
-          <p className="text-lg">Email is best: <a className="link break-all" href={`mailto:${me.email}`}>{me.email}</a></p>
-          <div className="mt-5 mb-12 flex flex-wrap gap-3">
-            <a href={`mailto:${me.email}`} className="btn"><PixelIcon name="mail" size={20} />Email me</a>
-            <CopyEmail email={me.email} />
+          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a className="link break-all sm:text-xl" href={`mailto:${me.email}`}>{me.email}</a>
+              <CopyEmail email={me.email} />
+            </div>
+            <LogoDust />
           </div>
-          <LogoDust />
-          <p className="mt-4 text-center text-soft">{me.tagline}.</p>
         </Section>
       </main>
       <Dock />

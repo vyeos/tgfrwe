@@ -63,7 +63,7 @@ export function Riverfront() {
     const fit = () => {
       const w = wrap.clientWidth;
       // The kite flyer stands at the left edge of the text column.
-      s.resize(w, wrap.clientHeight, Math.max(26, (w - 672) / 2 + 24));
+      s.resize(w, wrap.clientHeight, Math.max(26, (w - 1168) / 2 + 24));
       setLight(s.light);
     };
     fit();
@@ -144,7 +144,7 @@ export function Riverfront() {
 
   return (
     <div>
-      <div ref={box} id="kites" className="relative h-[clamp(230px,33svh,480px)] sm:h-[clamp(300px,46svh,520px)] overflow-hidden">
+      <div ref={box} id="kites" className="relative h-[clamp(210px,30svh,300px)] sm:h-[clamp(240px,34svh,380px)] overflow-hidden">
         <canvas
           ref={canvas}
           tabIndex={0}
@@ -177,7 +177,7 @@ export function Riverfront() {
           />
         )}
       </div>
-      <div className="column flex min-h-14 items-center justify-between gap-x-6 gap-y-2 pt-3 text-sm text-soft">
+      <div className="column flex min-h-12 items-center justify-between gap-x-6 gap-y-2 pt-2 text-sm text-soft">
         <p aria-live="polite">
           {left !== null ? (
             <span className="font-pixel text-base text-ink">
