@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* The app pages have styles of their own. */
+@source not "../(apps)";
+@source not "../../components/apps";
 
 @custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
 

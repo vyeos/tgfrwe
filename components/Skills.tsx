@@ -1,22 +1,26 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { skills, type Use } from "@/data/site";
 import { play } from "@/lib/sound";
 
 function find(id: string) {
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) return false;
   el.scrollIntoView({ block: "start" });
   el.classList.remove("found");
   void el.offsetWidth;
   el.classList.add("found");
+  return true;
 }
 
 function Where({ use }: { use: Use }) {
+  const router = useRouter();
   if (use.at) {
     return (
-      <button type="button" className="link" onClick={() => find(use.at!)}>
+      // The smaller projects are on the page of all projects.
+      <button type="button" className="link" onClick={() => find(use.at!) || router.push(`/projects#${use.at}`)}>
         {use.label}
       </button>
     );

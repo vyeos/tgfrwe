@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { links } from "@/data/site";
 import { play } from "@/lib/sound";
@@ -9,10 +10,10 @@ import { toggleMode, useMode } from "@/lib/theme";
 import { PixelIcon, PixelSprite } from "./PixelIcon";
 
 const PLACES: { label: string; icon: IconName; href: string }[] = [
-  { label: "Top", icon: "home", href: "#top" },
-  { label: "Work", icon: "work", href: "#work" },
-  { label: "Arcade", icon: "arcade", href: "#arcade" },
-  { label: "Contact", icon: "mail", href: "#contact" },
+  { label: "Top", icon: "home", href: "/#top" },
+  { label: "Work", icon: "work", href: "/#work" },
+  { label: "Arcade", icon: "arcade", href: "/#arcade" },
+  { label: "Contact", icon: "mail", href: "/#contact" },
 ];
 
 const ITEM =
@@ -52,10 +53,10 @@ export function Dock() {
         onPointerLeave={() => swell(null)}
       >
         {PLACES.map((p) => (
-          <a key={p.href} href={p.href} aria-label={p.label} className={ITEM} onClick={() => play("tap")}>
+          <Link key={p.href} href={p.href} aria-label={p.label} className={ITEM} onClick={() => play("tap")}>
             <PixelIcon name={p.icon} />
             <Label>{p.label}</Label>
-          </a>
+          </Link>
         ))}
         <span className="mx-1.5 h-6 w-[3px] bg-line max-sm:hidden" />
         {links.map((l) => (

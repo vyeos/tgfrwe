@@ -1,12 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
-import { GeistPixelSquare } from "geist/font/pixel";
-import { Analytics } from "@vercel/analytics/next";
+import { Document } from "@/components/Document";
 import { me } from "@/data/site";
-import { themeScript } from "@/lib/theme-script";
-import "./globals.css";
-
-const onest = Onest({ subsets: ["latin"], variable: "--font-onest" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(me.url),
@@ -22,13 +16,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" data-theme="night" data-scroll-behavior="smooth" suppressHydrationWarning className={`${onest.variable} ${GeistPixelSquare.variable}`}>
-      <body>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {children}
-        <Analytics />
-      </body>
-    </html>
-  );
+  return <Document>{children}</Document>;
 }

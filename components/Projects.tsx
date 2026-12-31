@@ -1,28 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { alsoMade, clientWork, desktopApps, hull, smaller, type Link, type Project } from "@/data/site";
+import { alsoMade, clientWork, desktopApps, hull, smaller, type Link as To, type Project } from "@/data/site";
 import { play } from "@/lib/sound";
 import { PixelIcon } from "./PixelIcon";
 import { PixelImage } from "./PixelImage";
 
-function Out({ link, name }: { link: Link; name: string }) {
+function Out({ link, name }: { link: To; name: string }) {
+  const inside = link.url.startsWith("/");
   return (
-    <a href={link.url} target="_blank" rel="noreferrer" className="go inline-flex items-center gap-1.5">
+    <Link href={link.url} target={inside ? undefined : "_blank"} rel="noreferrer" className="go inline-flex items-center gap-1.5">
       <span className="link">
         {link.label}
         <span className="sr-only"> for {name}</span>
       </span>
       <PixelIcon name="arrow" size={16} />
-    </a>
+    </Link>
   );
 }
 
 function Shot({ project }: { project: Project }) {
   return (
-    <a href={project.links[0].url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="frame mb-5 block transition-transform duration-200 hover:-translate-y-1">
+    <Link href={project.links[0].url} target={project.links[0].url.startsWith("/") ? undefined : "_blank"} rel="noreferrer" tabIndex={-1} aria-hidden="true" className="frame mb-5 block transition-transform duration-200 hover:-translate-y-1">
       <PixelImage src={`/shots/${project.shot}.webp`} alt="" />
-    </a>
+    </Link>
   );
 }
 
@@ -58,7 +60,17 @@ export function OwnProjects() {
     <div className="space-y-16">
       <Feature project={hull} />
       <DesktopApps />
-      <div className="space-y-10">
+      <p>
+        <Link href="/projects" className="btn btn-quiet">All projects</Link>
+      </p>
+    </div>
+  );
+}
+
+/** The ones that are a few lines and a link. */
+export function SmallerProjects() {
+  return (
+    <div className="space-y-10">
         {smaller.map((p) => (
           <article key={p.id} id={p.id} className="scroll-mt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6">
@@ -69,7 +81,6 @@ export function OwnProjects() {
             <p className="mt-1 text-[0.9375rem] text-foam">{p.stack.join(", ")}</p>
           </article>
         ))}
-      </div>
       <p className="text-soft">
         Also:{" "}
         {alsoMade.map((l, i) => (
@@ -80,6 +91,43 @@ export function OwnProjects() {
         ))}
         .
       </p>
+    </div>
+  );
+}
+
+function Card({ to, shot, name, what }: { to: string; shot: string; name: string; what: string }) {
+  return (
+    <Link href={to} target={to.startsWith("/") ? undefined : "_blank"} rel="noreferrer" className="go group block">
+      <span className="frame mb-5 block transition-transform duration-200 group-hover:-translate-y-1">
+        <PixelImage src={`/shots/${shot}.webp`} alt="" />
+      </span>
+      <span className="flex items-center gap-2 font-pixel text-xl">
+        {name}
+        <PixelIcon name="arrow" size={16} />
+      </span>
+      <span className="mt-1 block text-soft">{what}</span>
+    </Link>
+  );
+}
+
+const grid = "grid gap-x-8 gap-y-12 sm:grid-cols-2";
+
+export function DesktopCards() {
+  return (
+    <div className={grid}>
+      {[{ id: "hull", name: hull.name, what: hull.what, url: "/projects/hull" }, ...desktopApps].map((a) => (
+        <Card key={a.id} to={a.url} shot={a.id} name={a.name} what={a.what} />
+      ))}
+    </div>
+  );
+}
+
+export function ClientCards() {
+  return (
+    <div className={grid}>
+      {clientWork.map((p) => (
+        <Card key={p.id} to={p.links[0].url} shot={p.shot!} name={p.name} what={p.what} />
+      ))}
     </div>
   );
 }
@@ -117,7 +165,7 @@ function DesktopApps() {
       </div>
       <p className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6">
         <span>{app.what}</span>
-        <Out link={{ label: `${app.name} on GitHub`, url: app.url }} name="download and source" />
+        <Out link={{ label: `See ${app.name}`, url: app.url }} name="the desktop" />
       </p>
       <p className="mt-3 text-[0.9375rem] text-foam">Rust, GPUI, PDFium</p>
     </article>

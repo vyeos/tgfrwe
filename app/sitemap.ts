@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { me } from "@/data/site";
+import { desktopApps, me } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: me.url }];
+  return ["", "/projects", "/projects/hull", ...desktopApps.map((a) => a.url)].map((path) => ({ url: me.url + path }));
 }

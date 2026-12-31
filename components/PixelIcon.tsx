@@ -17,7 +17,7 @@ function toPath(sprite: Sprite, key: string) {
 
 export function PixelIcon({ name, size = 24 }: { name: IconName; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 12 12" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true" className="shrink-0">
+    <svg width={size} height={size} viewBox={`0 0 ${ICONS[name][0].length} ${ICONS[name].length}`} fill="currentColor" shapeRendering="crispEdges" aria-hidden="true" className="shrink-0">
       <path d={toPath(ICONS[name], "#")} />
     </svg>
   );

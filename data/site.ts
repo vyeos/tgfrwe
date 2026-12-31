@@ -70,15 +70,15 @@ export const hull: Project = {
   stack: ["Rust", "Win32", "Direct2D"],
   shot: "hull",
   links: [
-    { label: "Download", url: "https://github.com/vyeos/hull/releases/latest" },
+    { label: "See Hull", url: "/projects/hull" },
     { label: "Source", url: "https://github.com/vyeos/hull" },
   ],
 };
 
 export const desktopApps = [
-  { id: "leaf", name: "Leaf", what: "A PDF reader with tabs, search and two-page spreads.", url: "https://github.com/vyeos/leaf" },
-  { id: "still", name: "Still", what: "An image viewer that never touches a file until you save.", url: "https://github.com/vyeos/still" },
-  { id: "reel", name: "Reel", what: "A video player that can also cut clips and save frames.", url: "https://github.com/vyeos/reel" },
+  { id: "leaf", name: "Leaf", what: "A PDF reader with tabs, search and two-page spreads.", url: "/projects/leaf" },
+  { id: "still", name: "Still", what: "An image viewer that never touches a file until you save.", url: "/projects/still" },
+  { id: "reel", name: "Reel", what: "A video player that can also cut clips and save frames.", url: "/projects/reel" },
 ];
 
 export const smaller: Project[] = [
