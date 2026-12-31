@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Arcade } from "@/components/Arcade";
 import { Clock, Uttarayan } from "@/components/Clock";
-import { CopyEmail } from "@/components/CopyEmail";
 import { Dock } from "@/components/Dock";
 import { LogoDust } from "@/components/LogoDust";
 import { PixelIcon } from "@/components/PixelIcon";
@@ -108,13 +107,12 @@ export default function Page() {
         </div>
 
         <Section id="contact" title="Say hello">
-          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a className="link break-all sm:text-xl" href={`mailto:${me.email}`}>{me.email}</a>
-              <CopyEmail email={me.email} />
-            </div>
-            <LogoDust />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a className="link break-all sm:text-xl" href={`mailto:${me.email}`}>{me.email}</a>
+            <a href={me.dm} target="_blank" rel="noreferrer" className="btn btn-quiet"><PixelIcon name="x" size={20} />DM me on X</a>
           </div>
+          <div className="mx-auto mt-8 max-w-80"><LogoDust /></div>
+          <p className="mt-3 text-center text-soft">{me.tagline}.</p>
         </Section>
       </main>
       <Dock />

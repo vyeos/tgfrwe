@@ -5,6 +5,8 @@ export const me = {
   handle: "vyeos",
   url: "https://vyeos.vercel.app",
   email: "rudranpatel0980@gmail.com",
+  /** Where "DM me on X" goes. With the numeric account id it can open the chat itself: https://x.com/messages/compose?recipient_id=<id> */
+  dm: "https://x.com/vye_os",
   tagline: "Keep those damn hands on your keyboard",
   description:
     "Rudra Patel builds web platforms for clients and native desktop apps in Rust. Computer science student at Adani University, Ahmedabad.",

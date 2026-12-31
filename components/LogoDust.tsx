@@ -56,8 +56,8 @@ export function LogoDust() {
     };
 
     logo.onload = () => {
-      // The mark fills the middle of a 220 by 84 grid; the rest is room to scatter.
-      const w = 190;
+      // The mark fills the middle of a 320 by 116 grid; the rest is room to scatter.
+      const w = 280;
       const h = Math.round((w * logo.height) / logo.width);
       const left = (el.width - w) / 2;
       const top = Math.round((el.height - h) / 2);
@@ -116,7 +116,7 @@ export function LogoDust() {
 
   return (
     <div className="bg-[#232136]">
-      <canvas ref={canvas} width={220} height={84} role="img" aria-label="VYEOS, brushed in gold" className="pixelated block w-full" />
+      <canvas ref={canvas} width={320} height={116} role="img" aria-label="VYEOS, brushed in gold" className="pixelated block w-full" />
     </div>
   );
 }

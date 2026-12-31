@@ -88,9 +88,11 @@ export function Portrait({ name, src }: { name: string; src: string }) {
   useEffect(() => {
     if (!drawn) return;
     const look = (e: PointerEvent) => {
-      const r = box.current!.getBoundingClientRect();
-      eyes.current!.style.left = e.clientX > r.left + r.width / 2 ? `${U}%` : "0";
-      eyes.current!.style.top = e.clientY > r.top + r.height / 2 ? `${U}%` : "0";
+      // The eyes leave with the drawing, a moment before this listener does.
+      if (!box.current || !eyes.current) return;
+      const r = box.current.getBoundingClientRect();
+      eyes.current.style.left = e.clientX > r.left + r.width / 2 ? `${U}%` : "0";
+      eyes.current.style.top = e.clientY > r.top + r.height / 2 ? `${U}%` : "0";
     };
     window.addEventListener("pointermove", look, { passive: true });
     const blink = window.setInterval(() => {
