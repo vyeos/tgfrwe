@@ -3,7 +3,7 @@ import { videos, type Video } from "@/data/site";
 const CHANNEL = "UC2YtqKkCD-vgkRyfUgi5qnw";
 const COUNT = 5;
 /** How often the live page looks for a new video, in seconds. */
-const EVERY = 6 * 60 * 60;
+const EVERY = 7 * 24 * 60 * 60;
 
 const plain = (s: string) =>
   s.replace(/&(lt|gt|quot|apos|#39);/g, (_, k: string) => ({ lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'" })[k]!).replace(/&amp;/g, "&");
